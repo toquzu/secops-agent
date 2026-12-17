@@ -1,0 +1,60 @@
+
+name: create_ticket
+version: 1
+
+description: >
+  Create a mock ServiceDesk ticket in the local SQLite database.
+  Ticket creation requires explicit human approval.
+
+when_to_use:
+  - The user explicitly requests creation of a ServiceDesk ticket.
+  - All required ticket fields are available.
+  - The user has approved the operation.
+
+when_not_to_use:
+  - The user only asks for advice or an incident analysis.
+  - Any required field is missing.
+  - The user has not approved ticket creation.
+  - The request is outside the mock ServiceDesk workflow.
+
+arguments:
+  model: CreateTicketArgs
+  fields:
+    title:
+      type: string
+      required: true
+      description: Short ticket title.
+    severity:
+      type: string
+      required: true
+      enum:
+        - low
+        - medium
+        - high
+        - critical
+      description: Incident severity.
+    asset:
+      type: string
+      required: true
+      description: Affected asset identifier or name.
+    description:
+      type: string
+      required: true
+      description: Incident details and context.
+
+returns:
+  model: CreateTicketResult
+  fields:
+    ticket_id:
+      type: string
+      description: Unique ticket identifier.
+    status:
+      type: string
+      description: Ticket creation status.
+    created:
+      type: boolean
+      description: Whether a new ticket was created.
+
+side_effect: true
+idempotent: true
+requires_approval: true

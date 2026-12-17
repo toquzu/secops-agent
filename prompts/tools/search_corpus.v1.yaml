@@ -1,0 +1,48 @@
+
+name: search_corpus
+version: 1
+
+description: >
+  Search the cybersecurity knowledge corpus for relevant
+  security documentation and evidence.
+
+when_to_use:
+  - The user asks a cybersecurity question requiring documented evidence.
+  - Information about OWASP, CVE, MITRE ATT&CK or NIST is needed.
+  - The agent needs sources to support its answer.
+
+when_not_to_use:
+  - The question is general and does not require corpus evidence.
+  - The user asks for a simple greeting or clarification.
+  - The required information is already available in the conversation.
+
+arguments:
+  model: SearchCorpusArgs
+  fields:
+    query:
+      type: string
+      required: true
+      description: Search query.
+    top_k:
+      type: integer
+      required: false
+      default: 5
+      description: Maximum number of results.
+    doc_type:
+      type: string
+      required: false
+      nullable: true
+      description: Optional document type filter.
+
+returns:
+  model: SearchCorpusResult
+  fields:
+    results:
+      type: array
+      description: Relevant cybersecurity documents and snippets.
+    total:
+      type: integer
+      description: Number of returned results.
+
+side_effect: false
+idempotent: true
